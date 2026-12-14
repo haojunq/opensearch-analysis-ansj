@@ -1,0 +1,5 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+grant {
+  permission java.io.FilePermission "${opensearch.path.home}/config/analysis-ansj/-", "read";
+  permission java.net.SocketPermission "*", "connect";
+};
