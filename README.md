@@ -8,9 +8,7 @@ tokenizers, plus the `_ansj` and `_cat/ansj` endpoints.
 
 | Branch | OpenSearch | Java | Scope |
 | --- | --- | --- | --- |
-| `main` / `3.x` | 3.0.0-3.10.1 (GA), main ZIP 3.4.0+ | 21 | All 3.x; legacy exact ZIPs for 3.0.0-3.3.2 |
-| `2.x` | 2.19.8 | 17 | Latest 2.x only |
-| `1.x` | 1.3.20 | 11 | Latest 1.x only |
+| `2.x` | 2.19.8 | 17 | OpenSearch 2.x |
 
 Build with `mvn -Drevision=<version> clean verify`; the descriptor declares a
 host version range for 2.x/3.x (`dependencies`), while 1.x uses an exact
