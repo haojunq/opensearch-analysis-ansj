@@ -1,7 +1,7 @@
 package org.ansj.elasticsearch.action;
 
 import org.opensearch.action.ActionType;
-import org.opensearch.core.common.io.stream.Writeable;
+import org.opensearch.common.io.stream.Writeable;
 
 /**
  * Created by zhangqinghua on 16/2/2.

@@ -7,7 +7,7 @@ import urllib.request
 import uuid
 
 base = os.environ.get("OS_URL", "http://127.0.0.1:19200").rstrip("/")
-version = os.environ.get("OS_VERSION", "3.10.1")
+version = os.environ.get("OS_VERSION", "1.3.20")
 
 
 def request(method, path, body=None):

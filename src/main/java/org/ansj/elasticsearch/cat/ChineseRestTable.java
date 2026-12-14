@@ -20,14 +20,14 @@ package org.ansj.elasticsearch.cat;
  */
 
 import org.opensearch.common.Booleans;
-import org.opensearch.core.common.Strings;
+import org.opensearch.common.Strings;
 import org.opensearch.common.Table;
 import org.opensearch.common.io.UTF8StreamWriter;
 import org.opensearch.common.io.stream.BytesStreamOutput;
 import org.opensearch.common.regex.Regex;
 import org.opensearch.common.unit.TimeValue;
-import org.opensearch.core.xcontent.XContentBuilder;
-import org.opensearch.core.rest.RestStatus;
+import org.opensearch.common.xcontent.XContentBuilder;
+import org.opensearch.rest.RestStatus;
 import org.opensearch.rest.*;
 
 import java.io.IOException;

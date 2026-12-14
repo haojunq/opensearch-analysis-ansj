@@ -8,12 +8,12 @@
     <name>opensearch-analysis-ansj</name>
     <description>OpenSearch Chinese analysis plugin based on ansj</description>
     <properties>
-        <revision>3.10.1</revision>
+        <revision>1.3.20</revision>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <opensearch.version>${project.version}</opensearch.version>
-        <opensearch.plugin.dependencies>^3.4.0</opensearch.plugin.dependencies>
-        <opensearch.plugin.descriptor.file>${project.basedir}/src/main/resources/plugin-descriptor.properties</opensearch.plugin.descriptor.file>
-        <maven.compiler.release>21</maven.compiler.release>
+        <opensearch.plugin.dependencies></opensearch.plugin.dependencies>
+        <opensearch.plugin.descriptor.file>${project.basedir}/src/main/resources/plugin-descriptor-exact.properties</opensearch.plugin.descriptor.file>
+        <maven.compiler.release>11</maven.compiler.release>
         <opensearch.plugin.name>analysis-ansj</opensearch.plugin.name>
         <opensearch.plugin.classname>org.ansj.elasticsearch.plugin.AnalysisAnsjPlugin</opensearch.plugin.classname>
     </properties>
