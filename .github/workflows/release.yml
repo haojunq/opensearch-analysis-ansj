@@ -38,6 +38,8 @@ jobs:
           distribution: temurin
           java-version: '11'
           cache: maven
+          mvn-mirrors: |
+            aliyun:https://maven.aliyun.com/repository/public:*
       - name: Build and verify ZIP
         run: |
           build() {
@@ -90,6 +92,8 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+          mvn-mirrors: |
+            aliyun:https://maven.aliyun.com/repository/public:*
       - name: Build and verify ZIP
         run: |
           build() {
@@ -142,6 +146,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+          mvn-mirrors: |
+            aliyun:https://maven.aliyun.com/repository/public:*
       - name: Build and verify ZIP
         run: |
           build() {
