@@ -41,12 +41,12 @@ jobs:
       - name: Build and verify ZIP
         run: |
           build() {
-            for attempt in 1 2 3; do
-              if mvn --batch-mode --no-transfer-progress "$@" clean verify; then
+            for attempt in 1 2 3 4 5; do
+              if mvn --batch-mode --no-transfer-progress "$@" clean verify > /tmp/mvn-release.log 2>&1; then
                 return 0
               fi
-              echo "Maven attempt $attempt failed; retrying in 10s"
-              sleep 10
+              echo "::error::Maven attempt $attempt failed: $(tail -n 8 /tmp/mvn-release.log | tr '\n' ' ')"
+              sleep 20
             done
             return 1
           }
@@ -93,12 +93,12 @@ jobs:
       - name: Build and verify ZIP
         run: |
           build() {
-            for attempt in 1 2 3; do
-              if mvn --batch-mode --no-transfer-progress "$@" clean verify; then
+            for attempt in 1 2 3 4 5; do
+              if mvn --batch-mode --no-transfer-progress "$@" clean verify > /tmp/mvn-release.log 2>&1; then
                 return 0
               fi
-              echo "Maven attempt $attempt failed; retrying in 10s"
-              sleep 10
+              echo "::error::Maven attempt $attempt failed: $(tail -n 8 /tmp/mvn-release.log | tr '\n' ' ')"
+              sleep 20
             done
             return 1
           }
@@ -145,12 +145,12 @@ jobs:
       - name: Build and verify ZIP
         run: |
           build() {
-            for attempt in 1 2 3; do
-              if mvn --batch-mode --no-transfer-progress "$@" clean verify; then
+            for attempt in 1 2 3 4 5; do
+              if mvn --batch-mode --no-transfer-progress "$@" clean verify > /tmp/mvn-release.log 2>&1; then
                 return 0
               fi
-              echo "Maven attempt $attempt failed; retrying in 10s"
-              sleep 10
+              echo "::error::Maven attempt $attempt failed: $(tail -n 8 /tmp/mvn-release.log | tr '\n' ' ')"
+              sleep 20
             done
             return 1
           }
