@@ -94,17 +94,10 @@ jobs:
           OS_VERSION: ${{ matrix.os }}
         run: |
           set -euo pipefail
-          sudo sysctl -w vm.max_map_count=262144
-          mkdir -p "$RUNNER_TEMP/synonym-config"
-          touch "$RUNNER_TEMP/synonym-config/synonym-smoke.txt"
-          chmod 755 "$RUNNER_TEMP/synonym-config"
-          chmod 644 "$RUNNER_TEMP/synonym-config/synonym-smoke.txt"
-          trap 'docker logs synonym-smoke; docker rm -f synonym-smoke' EXIT
-          docker run -d --name synonym-smoke --add-host=host.docker.internal:host-gateway -p 127.0.0.1:19200:9200 \
+          sudo sysctl -w vm.max_map_count=262144 || true
+          trap 'docker logs ansj-smoke; docker rm -f ansj-smoke' EXIT
+          docker run -d --name ansj-smoke --add-host=host.docker.internal:host-gateway -p 127.0.0.1:19200:9200 \
             -e discovery.type=single-node -e plugins.security.disabled=true -e DISABLE_INSTALL_DEMO_CONFIG=true \
             -e 'OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m' \
-            -v "$RUNNER_TEMP/synonym-config/synonym-smoke.txt:/usr/share/opensearch/config/synonym-smoke.txt:ro" \
-            dynamic-synonym-opensearch:ci-${{ matrix.os }}
-          SYNONYM_FILE="$RUNNER_TEMP/synonym-config/synonym-smoke.txt" \
-            SYNONYM_HTTP_HOST=host.docker.internal SYNONYM_HTTP_BIND=0.0.0.0 \
-            python3 scripts/smoke-test.py
+              ansj-opensearch:ci-${{ matrix.os }}
+              python3 scripts/smoke-test.py
