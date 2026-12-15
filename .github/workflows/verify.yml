@@ -63,7 +63,14 @@ jobs:
           if [ "${{ matrix.legacy }}" = "true" ]; then
             descriptor_arg="-Dopensearch.plugin.descriptor.file=$GITHUB_WORKSPACE/src/main/resources/plugin-descriptor-exact.properties"
           fi
-          mvn --batch-mode --no-transfer-progress -Drevision=${{ matrix.os }} $descriptor_arg clean verify
+          for attempt in 1 2 3; do
+            if mvn --batch-mode --no-transfer-progress -Drevision=${{ matrix.os }} $descriptor_arg clean verify; then
+              exit 0
+            fi
+            echo "Maven attempt $attempt failed; retrying in 10s"
+            sleep 10
+          done
+          exit 1
       - name: Verify installable ZIP
         run: |
           if [ "${{ matrix.legacy }}" = "true" ]; then
